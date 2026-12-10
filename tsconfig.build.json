@@ -1,1 +1,1 @@
-{ "extends": "../tsconfig.base.json", "compilerOptions": { "noEmit": false, "outDir": "dist", "module": "CommonJS", "moduleResolution": "Node10", "target": "ES2022", "declaration": false, "types": ["node"] }, "include": ["credentials", "nodes"] }
+{ "extends": "./tsconfig.base.json", "compilerOptions": { "noEmit": false, "outDir": "dist", "module": "CommonJS", "moduleResolution": "Node10", "target": "ES2022", "declaration": false, "types": ["node"] }, "include": ["credentials", "nodes"] }

@@ -1,0 +1,22 @@
+name: release
+# Push a tag like v0.1.0 to publish to npm with provenance. Needs the NPM_TOKEN repo secret (automation token).
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, registry-url: "https://registry.npmjs.org", cache: pnpm }
+      - run: pnpm install --frozen-lockfile --config.strictDepBuilds=false
+      - run: pnpm build
+      - run: pnpm test
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

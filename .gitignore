@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+.env
+.env.*
+!.env.example
+*.tgz
+__pycache__/
+.venv/
+.pytest_cache/
